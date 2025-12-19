@@ -51,10 +51,18 @@ export function Navbar() {
                         </div>
                     </div>
                     <div className="flex items-center space-x-4">
-                        <div className="flex items-center text-sm text-gray-700 dark:text-gray-300">
+                        <Link
+                            href="/profile"
+                            className={cn(
+                                'inline-flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors',
+                                pathname === '/profile'
+                                    ? 'text-gray-900 dark:text-gray-100 bg-gray-100 dark:bg-gray-800'
+                                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                            )}
+                        >
                             <User className="w-4 h-4 mr-2" />
-                            {session.user?.email}
-                        </div>
+                            {session.user?.name || session.user?.email}
+                        </Link>
                         <button
                             onClick={() => signOut()}
                             className="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
